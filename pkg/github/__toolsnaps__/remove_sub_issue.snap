@@ -155,6 +155,10 @@
           "milestone": {
             "type": "string"
           },
+          "milestone_number": {
+            "description": "Milestone number, as accepted by the issue_write milestone parameter.",
+            "type": "integer"
+          },
           "number": {
             "type": [
               "null",

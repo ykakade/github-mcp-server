@@ -417,3 +417,29 @@ func TestTypedSubIssueWriteProtocols(t *testing.T) {
 		})
 	}
 }
+
+func TestIssueOutputsIncludeMilestoneNumber(t *testing.T) {
+	issue := &github.Issue{
+		Number:    new(42),
+		Title:     new("Ship it"),
+		State:     new("open"),
+		Milestone: &github.Milestone{Number: new(3), Title: new("0.9.0")},
+	}
+
+	details := issueDetailsOutput(convertToMinimalIssue(issue))
+	assert.Equal(t, "0.9.0", details.Milestone)
+	assert.Equal(t, 3, details.MilestoneNumber)
+
+	search := searchIssueOutputItem(SearchIssueResult{Issue: issue}, []string{"milestone"})
+	require.NotNil(t, search.Milestone)
+	require.NotNil(t, search.MilestoneNumber)
+	assert.Equal(t, "0.9.0", *search.Milestone)
+	assert.Equal(t, 3, *search.MilestoneNumber)
+
+	unselected := searchIssueOutputItem(SearchIssueResult{Issue: issue}, []string{"number"})
+	assert.Nil(t, unselected.Milestone)
+	assert.Nil(t, unselected.MilestoneNumber)
+
+	noMilestone := issueDetailsOutput(convertToMinimalIssue(&github.Issue{Number: new(1), State: new("open")}))
+	assert.NotContains(t, mustMarshalJSON(t, noMilestone), "milestone")
+}

@@ -2241,6 +2241,7 @@ type SearchIssueOutputItem struct {
 	Assignee          *string                 `json:"assignee,omitempty"`
 	Assignees         []string                `json:"assignees,omitempty"`
 	Milestone         *string                 `json:"milestone,omitempty"`
+	MilestoneNumber   *int                    `json:"milestone_number,omitempty"`
 	Comments          *int                    `json:"comments,omitempty"`
 	Reactions         *MinimalReactions       `json:"reactions,omitempty"`
 	CreatedAt         *string                 `json:"created_at,omitempty"`
@@ -2324,6 +2325,9 @@ func searchIssueOutputItem(result SearchIssueResult, fields []string) SearchIssu
 	}
 	if selected("milestone") && issue.Milestone != nil {
 		output.Milestone = new(minimal.Milestone)
+		if minimal.MilestoneNumber != 0 {
+			output.MilestoneNumber = new(minimal.MilestoneNumber)
+		}
 	}
 	if selected("comments") && issue.Comments != nil {
 		output.Comments = new(minimal.Comments)
@@ -2788,7 +2792,7 @@ Options are:
 					},
 					"milestone": {
 						Type:        "number",
-						Description: "Milestone number",
+						Description: "Milestone number (not the title). An issue's current milestone number is returned as milestone_number by issue_read.",
 					},
 					"type": {
 						AnyOf: []*jsonschema.Schema{

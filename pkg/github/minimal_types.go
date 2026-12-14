@@ -573,6 +573,7 @@ type MinimalIssue struct {
 	Labels            []string                 `json:"labels,omitempty"`
 	Assignees         []string                 `json:"assignees"`
 	Milestone         string                   `json:"milestone,omitempty"`
+	MilestoneNumber   int                      `json:"milestone_number,omitempty"`
 	Comments          int                      `json:"comments,omitempty"`
 	Reactions         *MinimalReactions        `json:"reactions,omitempty"`
 	CreatedAt         string                   `json:"created_at,omitempty"`
@@ -855,6 +856,7 @@ func convertToMinimalIssue(issue *github.Issue) MinimalIssue {
 
 	if milestone := issue.GetMilestone(); milestone != nil {
 		m.Milestone = milestone.GetTitle()
+		m.MilestoneNumber = milestone.GetNumber()
 	}
 
 	if issueType := issue.GetType(); issueType != nil {

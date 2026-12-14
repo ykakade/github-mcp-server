@@ -84,7 +84,7 @@
         "type": "string"
       },
       "milestone": {
-        "description": "Milestone number",
+        "description": "Milestone number (not the title). An issue's current milestone number is returned as milestone_number by issue_read.",
         "type": "number"
       },
       "owner": {

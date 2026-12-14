@@ -831,7 +831,7 @@ func TestSubIssueOutputProjectsCompleteAPIResponse(t *testing.T) {
 	assert.JSONEq(t, `{
 		"id":1,"number":1,"title":"Child","body":"body","state":"open","state_reason":"reopened",
 		"html_url":"html","user":{"login":"octo","id":1},"labels":["bug"],"assignees":["octo"],
-		"milestone":"v1","comments":0,"created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z","closed_at":"2026-01-01T00:00:00Z",
+		"milestone":"v1","milestone_number":1,"comments":0,"created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z","closed_at":"2026-01-01T00:00:00Z",
 		"issue_type":"Bug","sub_issues_summary":{"total":1,"completed":0,"percent_completed":0},
 		"field_values":[null,{"issue_field_id":1,"data_type":"text","value":""},{"issue_field_id":2,"data_type":"number","value":0},
 		{"issue_field_id":3,"data_type":"date","value":"2026-01-01"},{"issue_field_id":4,"data_type":"single_select","value":"High"},
